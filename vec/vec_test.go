@@ -805,3 +805,23 @@ func TestLengthExtremeScale(t *testing.T) {
 		t.Errorf("zero vector has length %g", got)
 	}
 }
+
+func TestIsFinite(t *testing.T) {
+	inf, nan := math.Inf(1), math.NaN()
+	tests := []struct {
+		v    Vec2
+		want bool
+	}{
+		{Vec2{}, true},
+		{Vec2{X: -math.MaxFloat64, Y: math.SmallestNonzeroFloat64}, true},
+		{Vec2{X: inf, Y: 0}, false},
+		{Vec2{X: 0, Y: -inf}, false},
+		{Vec2{X: nan, Y: 0}, false},
+		{Vec2{X: 0, Y: nan}, false},
+	}
+	for _, tt := range tests {
+		if got := tt.v.IsFinite(); got != tt.want {
+			t.Errorf("%v.IsFinite() = %v, want %v", tt.v, got, tt.want)
+		}
+	}
+}

@@ -5,8 +5,19 @@ package vec
 
 import "math"
 
+// Vec2 is a vector, or a point, in the plane.
 type Vec2 struct {
 	X, Y float64
+}
+
+// IsFinite reports whether both components of v are finite numbers, neither
+// infinite nor NaN.
+func (v Vec2) IsFinite() bool {
+	return isFinite(v.X) && isFinite(v.Y)
+}
+
+func isFinite(x float64) bool {
+	return !math.IsInf(x, 0) && !math.IsNaN(x)
 }
 
 // minNormal is the smallest positive normalised float64.  A sum of squares

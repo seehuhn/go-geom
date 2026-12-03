@@ -29,6 +29,17 @@ func (M Matrix) IsZero() bool {
 	return M == Zero
 }
 
+// IsFinite reports whether all six elements of M are finite numbers, neither
+// infinite nor NaN.
+func (M Matrix) IsFinite() bool {
+	for _, x := range M {
+		if math.IsInf(x, 0) || math.IsNaN(x) {
+			return false
+		}
+	}
+	return true
+}
+
 // Apply applies the transformation matrix to the given vector.
 func (M Matrix) Apply(v vec.Vec2) vec.Vec2 {
 	return vec.Vec2{
@@ -84,16 +95,6 @@ func (M Matrix) col(i int) vec.Vec2 {
 // offset returns the translation part of M, the image of the origin.
 func (M Matrix) offset() vec.Vec2 {
 	return vec.Vec2{X: M[4], Y: M[5]}
-}
-
-// isFinite reports whether every element of M is a finite number.
-func (M Matrix) isFinite() bool {
-	for _, x := range M {
-		if math.IsInf(x, 0) || math.IsNaN(x) {
-			return false
-		}
-	}
-	return true
 }
 
 // Det returns the determinant of the linear part of M, the factor by which M
@@ -162,7 +163,7 @@ func (M Matrix) SingularValues() (sigmaMin, sigmaMax float64) {
 // is for: [Matrix.SingularValues] reports how close to singular M is, and the
 // inverse loses roughly as many digits as separate sigmaMax from sigmaMin.
 func (M Matrix) Inv() (Matrix, bool) {
-	if !M.isFinite() {
+	if !M.IsFinite() {
 		return Zero, false
 	}
 
@@ -184,7 +185,7 @@ func (M Matrix) Inv() (Matrix, bool) {
 			for i := range inv {
 				inv[i] = math.Ldexp(inv[i], -k)
 			}
-			if inv.isFinite() {
+			if inv.IsFinite() {
 				return inv, true
 			}
 		}
@@ -215,7 +216,7 @@ func (M Matrix) invUnscaled() (Matrix, bool) {
 		M.col(1).Cross(M.offset()) / det,
 		-M.col(0).Cross(M.offset()) / det,
 	}
-	if !inv.isFinite() {
+	if !inv.IsFinite() {
 		return Zero, false
 	}
 	return inv, true

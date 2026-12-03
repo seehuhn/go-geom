@@ -410,3 +410,18 @@ func BenchmarkSingularValues(b *testing.B) {
 		M.SingularValues()
 	}
 }
+
+func TestIsFinite(t *testing.T) {
+	if !Identity.IsFinite() || !(Matrix{math.MaxFloat64, 0, 0, -math.MaxFloat64, 1, 2}).IsFinite() {
+		t.Error("finite matrix reported as not finite")
+	}
+	for i := range 6 {
+		for _, x := range []float64{math.Inf(1), math.Inf(-1), math.NaN()} {
+			M := Identity
+			M[i] = x
+			if M.IsFinite() {
+				t.Errorf("%v reported as finite", M)
+			}
+		}
+	}
+}
