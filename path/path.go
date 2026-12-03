@@ -132,8 +132,9 @@ func (p Path) ToCubic() Path {
 // draws nothing and is ignored.  The result is exact up to rounding, as
 // described for [Cubic.BBox].
 //
-// The second result is false for a path without segments, in which case
-// there is nothing to bound and the rectangle is zero.
+// The coordinates of the path must be finite.  The second result is false
+// for a path without segments, in which case there is nothing to bound and
+// the rectangle is zero.
 func (p Path) TightBBox() (rect.Rect, bool) {
 	var bbox rect.Rect
 	first := true
@@ -205,8 +206,9 @@ func quadExtremum(a0, a1, a2 float64) float64 {
 // the path, but can be larger than [Path.TightBBox].  As for TightBBox, a
 // CmdMoveTo which starts no segment is ignored.
 //
-// The second result is false for a path without segments, in which case
-// there is nothing to bound and the rectangle is zero.
+// The coordinates of the path must be finite.  The second result is false
+// for a path without segments, in which case there is nothing to bound and
+// the rectangle is zero.
 func (p Path) BBox() (rect.Rect, bool) {
 	var bbox rect.Rect
 	first := true

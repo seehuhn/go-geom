@@ -35,11 +35,14 @@ func (c Cubic) At(t float64) vec.Vec2 {
 // Extrema returns the parameters in the open interval (0, 1) at which the
 // x or the y coordinate of the curve has a local extremum, that is where
 // its derivative changes sign.  The parameters are listed in increasing
-// order, without repeats.  A parameter where the derivative only touches
-// zero is not listed, and neither are the ends of the curve.
+// order, without repeats.  The list merges the x and y extrema without
+// saying which coordinate each belongs to.  A parameter where the
+// derivative only touches zero is not listed, and neither are the ends of
+// the curve.
 //
-// The curve at each listed parameter is within rounding of its extreme
-// value, for coordinates anywhere in the float64 range.
+// The coordinates of the curve must be finite.  The curve at each listed
+// parameter is within rounding of its extreme value, for finite coordinates
+// of any magnitude.
 func (c Cubic) Extrema() []float64 {
 	ts := c.appendExtrema(nil)
 	slices.Sort(ts)
@@ -48,7 +51,8 @@ func (c Cubic) Extrema() []float64 {
 
 // BBox returns the smallest axis-aligned rectangle which contains the curve
 // for t in [0, 1].  This is exact up to rounding: the box may miss the
-// curve by a few units in the last place where the curve touches it.
+// curve by a few units in the last place where the curve touches it.  The
+// coordinates of the curve must be finite.
 func (c Cubic) BBox() rect.Rect {
 	bbox := rect.Rect{LLx: c[0].X, LLy: c[0].Y, URx: c[0].X, URy: c[0].Y}
 	c.extend(&bbox)

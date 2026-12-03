@@ -187,8 +187,8 @@ func PolylineStrokeBBox(subpaths [][]vec.Vec2, closed bool, opt StrokeOptions) (
 // segment do, or where a combination with non-negative weights of the
 // former points opposite to such a combination of the latter.
 //
-// The second result is false where the stroke draws nothing, in which case
-// there is nothing to bound.
+// The coordinates of the path must be finite.  The second result is false
+// where the stroke draws nothing, in which case there is nothing to bound.
 func (p Path) StrokeBBox(opt StrokeOptions) (rect.Rect, bool) {
 	b := newStrokeBounds(opt)
 
